@@ -2,6 +2,8 @@
 
 Three websites for small businesses, built with Astro and TypeScript. Each one reads its words, prices and photos from a single typed file, so a new business is a new data file and the templates stay untouched.
 
+**Live demo: [kit.makibuild.com](https://kit.makibuild.com)**
+
 Made by [makibuild](https://makibuild.com), a web studio in the Philippines. The three businesses in the demos are made up.
 
 ## The templates
@@ -24,7 +26,7 @@ Made by [makibuild](https://makibuild.com), a web studio in the Philippines. The
 
 ## Lighthouse scores
 
-Measured locally with Lighthouse 13.9 through `npm run lighthouse`, on the production build, with the default mobile emulation and throttling.
+Measured with Lighthouse 13.9 against the live demo at kit.makibuild.com on 18 December 2026, with the default mobile emulation and throttling. Largest Contentful Paint was between 0.9 and 1.5 seconds on every page, and nothing shifted while loading.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
@@ -41,7 +43,7 @@ Measured locally with Lighthouse 13.9 through `npm run lighthouse`, on the produ
 | `/events/gallery/` | 100 | 100 | 100 | 100 |
 | `/events/inquire/` | 100 | 100 | 100 | 100 |
 
-These numbers come from a local static server, so a real host and network will score a little differently. The build fails in CI if any page drops below 90 for performance or 95 for the other three. The limits are in `lighthouserc.json`.
+Scores vary a little between runs. `npm run lighthouse` runs the same checks against the local build, and the build fails in CI if any page drops below 90 for performance or 95 for the other three. The limits are in `lighthouserc.json`.
 
 ## Run it
 
