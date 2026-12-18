@@ -1,0 +1,162 @@
+---
+import KitLayout from '../layouts/KitLayout.astro';
+import Pic from '../components/Pic.astro';
+import { clinic } from '../data/clinic';
+import { inn } from '../data/inn';
+import { events } from '../data/events';
+import { href } from '../lib/format';
+import { kit } from '../lib/kit';
+
+const templates = [
+  {
+    site: clinic,
+    kind: 'Clinic, one page',
+    image: clinic.hero.image,
+    text: 'Treatments in tabs, a fee list, the clinicians, opening hours that know whether the clinic is open right now, and a booking request the patient builds in three taps.',
+    pages: [{ label: 'Open the demo', path: '/' }],
+  },
+  {
+    site: inn,
+    kind: 'Inn or resort, five pages',
+    image: inn.home.hero.image,
+    text: 'Rooms with weekday and weekend rates, a stay estimator, a gallery with a full-screen viewer, and a contact page with a map guests can drag around.',
+    pages: inn.nav,
+  },
+  {
+    site: events,
+    kind: 'Events venue, five pages',
+    image: events.home.hero.image,
+    text: 'Spaces with capacities and floor plans, a venue hire estimator for standard and full-day bookings, and an inquiry that arrives with the occasion, guest count and date already stated.',
+    pages: events.nav,
+  },
+];
+
+const inside = [
+  {
+    title: 'Typed content',
+    text: 'Each business is one TypeScript file. Leave out a required field or misspell one and the build stops before anything goes live.',
+  },
+  {
+    title: 'Search basics',
+    text: 'Titles, descriptions, canonical links, share images, a sitemap, robots.txt and schema.org data for a dentist, a lodging business and an event venue.',
+  },
+  {
+    title: 'Lead form',
+    text: 'Visitors pick options and the message writes itself. It posts to any form endpoint, falls back to email, and offers Messenger and a phone call beside it.',
+  },
+  {
+    title: 'Analytics',
+    text: 'Plausible or Google Analytics 4, switched on by one environment variable. Until then the pages load no tracking script at all.',
+  },
+  {
+    title: 'Fast by default',
+    text: 'Photos are resized and served as WebP, fonts are self-hosted, and each page ships only the few kilobytes of script it uses.',
+  },
+  {
+    title: 'Lighthouse CI',
+    text: 'A GitHub Actions workflow type-checks, builds and runs Lighthouse on every push. A page that drops below the set scores fails the run.',
+  },
+];
+---
+
+<KitLayout
+  title="makibuild site kit: three small-business websites in Astro and TypeScript"
+  description="An open-source starter from makibuild with three content-driven templates for a clinic, an inn and an events venue. Typed content, SEO, structured data, a lead form and Lighthouse CI."
+>
+  <section class="wrap lede">
+    <h1>Three small-business websites, <em>ready to fill in.</em></h1>
+    <div class="lede__row">
+      <p class="lede__text">
+        An Astro and TypeScript starter from {kit.studio}. Every word, price and photo on a site comes from one typed
+        file, so a new client means writing a new file and leaving the templates alone.
+      </p>
+      <div class="lede__act">
+        <a class="btn btn--solid" href="#templates">See the templates</a>
+        <a class="btn btn--line" href={kit.repoUrl}>View the source</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap templates" id="templates">
+    <div class="templates__head">
+      <h2>The templates</h2>
+    </div>
+    {
+      templates.map((template, index) => (
+        <article class:list={['template', { 'template--flip': index % 2 === 1 }]}>
+          <a class="template__shot" href={href(template.site)} aria-label={`Open the ${template.site.name} demo`}>
+            <Pic
+              src={template.image.src}
+              alt={template.image.alt}
+              sizes="(max-width: 900px) 100vw, 690px"
+              eager={index === 0}
+            />
+          </a>
+          <div class="template__body">
+            <p class="template__kind">{template.kind}</p>
+            <h3>{template.site.name}</h3>
+            <p>{template.text}</p>
+            <div class="template__pages">
+              {template.pages.map((page) => (
+                <a href={href(template.site, page.path)}>{page.label}</a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="band" id="inside">
+    <div class="wrap block">
+      <div class="block__head">
+        <h2>What is inside</h2>
+        <p>The parts a small business site needs on day one, already wired together and checked on every push.</p>
+      </div>
+      <dl class="inside">
+        {
+          inside.map((item) => (
+            <div class="inside__item">
+              <dt>{item.title}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block" id="use">
+    <div class="block__head">
+      <h2>Use it for a real business</h2>
+      <p>You need Node 22 or newer. The README covers each step in more detail.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Get the code</h3>
+        <p>Clone the repository, install and start the dev server.</p>
+        <pre><code>git clone {kit.repoUrl}.git
+cd site-kit
+npm install
+npm run dev</code></pre>
+      </li>
+      <li class="step">
+        <h3>Write the content</h3>
+        <p>Open the data file for the template you want and replace the demo business with the real one.</p>
+        <pre><code>src/data/clinic.ts
+src/data/inn.ts
+src/data/events.ts</code></pre>
+      </li>
+      <li class="step">
+        <h3>Check and ship</h3>
+        <p>
+          Set <code>demo: false</code> and <code>basePath: ''</code>, then build. The output in <code>dist</code> runs on
+          any static host.
+        </p>
+        <pre><code>npm run check
+npm run build
+npm run lighthouse</code></pre>
+      </li>
+    </ol>
+  </section>
+</KitLayout>

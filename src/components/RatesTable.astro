@@ -1,0 +1,36 @@
+---
+import { peso } from '../lib/format';
+
+interface Props {
+  firstColumn: string;
+  weekdayLabel: string;
+  weekendLabel: string;
+  rows: { name: string; ratesNote: string; weekday: number; weekend: number }[];
+}
+
+const { firstColumn, weekdayLabel, weekendLabel, rows } = Astro.props;
+---
+
+<table class="rates-table">
+  <thead>
+    <tr>
+      <th scope="col">{firstColumn}</th>
+      <th scope="col">{weekdayLabel}</th>
+      <th scope="col">{weekendLabel}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <th scope="row">
+            <span class="rates-title">{row.name}</span>
+            <span class="rates-sub">{row.ratesNote}</span>
+          </th>
+          <td class="rates-price">{peso(row.weekday)}</td>
+          <td class="rates-price">{peso(row.weekend)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

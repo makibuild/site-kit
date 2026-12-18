@@ -1,0 +1,55 @@
+---
+import '../styles/kit.css';
+import Base from './Base.astro';
+import { kit } from '../lib/kit';
+import { preloadFonts } from '../lib/fonts';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+---
+
+<Base
+  title={title}
+  description={description}
+  siteName={kit.name}
+  themeColor="#FAF6EF"
+  favicon="/favicon.svg"
+  shareImage={{ path: '/og/clinic.jpg', alt: 'One of the three demo sites in the makibuild site kit.' }}
+  fonts={preloadFonts.kit}
+  noindex={noindex}
+>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="wordmark" href="/">{kit.studio} <span>site kit</span></a>
+      <nav class="top__nav" aria-label="Sections">
+        <a href="/#templates">Templates</a>
+        <a class="top__hide" href="/#inside">What is inside</a>
+        <a class="top__hide" href="/#use">Use it</a>
+        <a href={kit.repoUrl}>GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="end">
+    <div class="wrap end__in">
+      <p>
+        Made by <a href={kit.studioUrl}>{kit.studio}</a>, a web studio in the Philippines. The three businesses shown
+        here are made up.
+      </p>
+      <div class="end__links">
+        <a href={kit.repoUrl}>Source on GitHub</a>
+        <a href={`${kit.repoUrl}/blob/main/LICENSE`}>MIT licence</a>
+      </div>
+    </div>
+  </footer>
+</Base>

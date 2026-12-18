@@ -1,0 +1,54 @@
+---
+import '../../styles/events.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import { events as site } from '../../data/events';
+import { href } from '../../lib/format';
+
+const { hero, feature, occasions, cta } = site.home;
+---
+
+<SiteLayout site={site} page={site.home.page} current="/" overHero>
+  <section class="hero">
+    <Pic class="hero__bg" src={hero.image.src} alt={hero.image.alt} sizes="100vw" eager />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1>{hero.heading}</h1>
+        <p class="hero__lead">{hero.lead}</p>
+        <a class="btn btn--champagne" href={href(site, '/inquire')}>{hero.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="feature-split">
+      <Pic class="feature-split__media" src={feature.image.src} alt={feature.image.alt} />
+      <div class="feature-split__copy">
+        <h2>{feature.heading}</h2>
+        {feature.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="textlink" href={href(site, '/spaces')}>{feature.link}</a>
+      </div>
+    </div>
+    <div class="disciplines">
+      {
+        occasions.map((occasion) => (
+          <div class="discipline">
+            <h3>{occasion.title}</h3>
+            <p>{occasion.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap section cta-row">
+      <div class="cta-row__copy">
+        <h2>{cta.heading}</h2>
+        <p>{cta.text}</p>
+      </div>
+      <a class="btn btn--champagne" href={href(site, '/packages')}>{cta.button}</a>
+    </div>
+  </section>
+</SiteLayout>

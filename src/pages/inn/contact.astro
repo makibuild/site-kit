@@ -1,0 +1,72 @@
+---
+import '../../styles/inn.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import MessageBuilder from '../../components/MessageBuilder.astro';
+import { inn as site } from '../../data/inn';
+
+const { heading, intro, infoHeading, hours, note, builder, map } = site.contactPage;
+---
+
+<SiteLayout site={site} page={site.contactPage.page} current="/contact">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>{infoHeading}</h2>
+        <address>
+          {
+            site.address.lines.map((line, index) => (
+              <Fragment>
+                {index > 0 && <br />}
+                {line}
+              </Fragment>
+            ))
+          }
+        </address>
+        <dl class="hours">
+          {
+            hours.map((row) => (
+              <Fragment>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </Fragment>
+            ))
+          }
+        </dl>
+        <p class="contact-note">{note}</p>
+        <a class="textlink" href={site.mapsUrl} rel="noopener">Open in Google Maps</a>
+      </div>
+      <MessageBuilder site={site} builder={builder} />
+    </div>
+
+    <div class="map-wrap">
+      <div class="map">
+        <div class="map__frame" tabindex="0" role="group" aria-label={map.label} data-map>
+          <div class="map__layer" data-map-layer>
+            <Fragment set:html={map.svg} />
+            <div class="pin">
+              <div class="pin__box">
+                <p class="pin__name">{map.pinName}</p>
+                <p class="pin__sub">{map.pinNote}</p>
+              </div>
+              <span class="pin__stem"></span>
+              <span class="pin__dot"></span>
+            </div>
+          </div>
+        </div>
+        <button class="map__recenter" type="button" data-map-recenter>Recenter</button>
+      </div>
+      <p class="map__hint">{map.hint}</p>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../../scripts/map';
+</script>

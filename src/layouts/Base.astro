@@ -1,0 +1,77 @@
+---
+import { analytics } from '../lib/kit';
+
+interface Props {
+  title: string;
+  description: string;
+  siteName: string;
+  themeColor: string;
+  favicon: string;
+  shareImage: { path: string; alt: string };
+  schemas?: Record<string, unknown>[];
+  fonts?: string[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  siteName,
+  themeColor,
+  favicon,
+  shareImage,
+  schemas = [],
+  fonts = [],
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(shareImage.path, Astro.site).href;
+const { plausibleDomain, gaId } = analytics;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {fonts.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    {
+      plausibleDomain && (
+        <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />
+      )
+    }
+    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
+    {
+      gaId && (
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } window.gtag = gtag;
+          gtag('js', new Date()); gtag('config', gaId);
+        </script>
+      )
+    }
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

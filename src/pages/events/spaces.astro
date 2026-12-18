@@ -1,0 +1,68 @@
+---
+import '../../styles/events.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import Specs from '../../components/Specs.astro';
+import Tabs from '../../components/Tabs.astro';
+import { events as site } from '../../data/events';
+import { href } from '../../lib/format';
+
+const { heading, intro, cta, infrastructure } = site.spacesPage;
+const spaces = site.spaces.flatMap((space) => (space.panel ? [{ ...space, panel: space.panel }] : []));
+---
+
+<SiteLayout site={site} page={site.spacesPage.page} current="/spaces">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <Tabs label="Venue spaces" tabs={spaces.map((space) => ({ id: space.id, label: space.name }))} />
+    {
+      spaces.map((space, index) => (
+        <article
+          class="space-panel"
+          id={`panel-${space.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${space.id}`}
+          hidden={index > 0}
+        >
+          <Pic
+            class="space-panel__media"
+            src={space.panel.image.src}
+            alt={space.panel.image.alt}
+            eager={index === 0}
+          />
+          <div class="space-panel__body">
+            <h2>{space.name}</h2>
+            <p>{space.panel.text}</p>
+            <Specs items={space.panel.specs} />
+            <a class="btn btn--primary" href={href(site, '/packages')}>{cta}</a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{infrastructure.heading}</h2>
+        <p>{infrastructure.intro}</p>
+      </div>
+      <div class="infra">
+        {
+          infrastructure.items.map((item) => (
+            <div class="infra__item">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

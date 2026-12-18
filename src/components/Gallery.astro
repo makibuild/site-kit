@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets';
+import Pic from './Pic.astro';
+import type { GalleryItem } from '../lib/types';
+
+interface Props {
+  items: GalleryItem[];
+  viewerLabel: string;
+}
+
+const { items, viewerLabel } = Astro.props;
+
+const slides = await Promise.all(
+  items.map(async (item) => {
+    const { src } = item.image;
+    const full = src.format === 'svg' ? src.src : (await getImage({ src, width: src.width })).src;
+    return { ...item, full };
+  }),
+);
+---
+
+<div class="gallery-grid">
+  {
+    slides.map((slide, index) => (
+      <figure class:list={['gallery-item', { 'gallery-item--wide': slide.wide }]}>
+        <button
+          class="gallery-btn"
+          type="button"
+          data-gallery-src={slide.full}
+          data-gallery-alt={slide.image.alt}
+          data-gallery-cap={slide.detail}
+        >
+          <Pic
+            src={slide.image.src}
+            alt={slide.image.alt}
+            sizes={slide.wide ? '(max-width: 1220px) 100vw, 1140px' : '(max-width: 960px) 100vw, 560px'}
+            eager={index === 0}
+          />
+        </button>
+        <figcaption class="gallery-cap">{slide.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<dialog class="lightbox" data-lightbox aria-label={viewerLabel}>
+  <div class="lightbox__in">
+    <img class="lightbox__img" data-lightbox-img src={slides[0]?.full} alt="" />
+    <div class="lightbox__bar">
+      <p class="lightbox__cap" data-lightbox-cap></p>
+      <div class="lightbox__btns">
+        <button class="lightbox__btn" type="button" data-lightbox-prev>Previous</button>
+        <button class="lightbox__btn" type="button" data-lightbox-next>Next</button>
+        <form method="dialog"><button class="lightbox__btn">Close</button></form>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/lightbox';
+</script>

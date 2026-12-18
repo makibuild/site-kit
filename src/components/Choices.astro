@@ -1,0 +1,27 @@
+---
+import type { Option } from '../lib/types';
+
+interface Props {
+  name: string;
+  label: string;
+  columns: number;
+  options: Option[];
+}
+
+const { name, label, columns, options } = Astro.props;
+const hasDefault = options.some((option) => option.selected);
+---
+
+<fieldset class="field">
+  <legend class="field__label">{label}</legend>
+  <div class:list={['choices', { 'choices--wrap': columns > 4 }]} style={`--cols: ${columns}`}>
+    {
+      options.map((option, index) => (
+        <label class="choice">
+          <input type="radio" name={name} value={option.value} checked={option.selected ?? (!hasDefault && index === 0)} />
+          <span>{option.label}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

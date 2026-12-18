@@ -1,0 +1,15 @@
+<svg viewBox="0 0 600 400" width="600" height="400" aria-hidden="true">
+  <rect width="600" height="400" fill="#E7ECEF"/>
+  <path d="M40 200 H560" stroke="#0C1A20" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M200 40 V360 M400 40 V360" stroke="#0C1A20" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="120" cy="200" r="54" fill="#FFFFFF" stroke="#0B6E78" stroke-width="2"/>
+  <circle cx="120" cy="200" r="24" fill="none" stroke="#0C1A20" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="120" y="286" text-anchor="middle" font-size="15" font-weight="500" fill="#0C1A20">Optical 3D scan</text>
+  <circle cx="300" cy="200" r="54" fill="#FFFFFF" stroke="#0B6E78" stroke-width="2"/>
+  <rect x="276" y="176" width="48" height="48" fill="none" stroke="#0C1A20" stroke-width="1.5"/>
+  <path d="M276 200 H324 M300 176 V224" stroke="#0B6E78" stroke-width="1.5"/>
+  <text x="300" y="286" text-anchor="middle" font-size="15" font-weight="500" fill="#0C1A20">Bite and X-ray review</text>
+  <circle cx="480" cy="200" r="54" fill="#0C1A20"/>
+  <path d="M463 201 L475 213 L499 187" fill="none" stroke="#7FD4DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="286" text-anchor="middle" font-size="15" font-weight="500" fill="#0C1A20">Written care plan</text>
+</svg>

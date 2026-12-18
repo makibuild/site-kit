@@ -1,0 +1,26 @@
+---
+import { kit } from '../lib/kit';
+import type { Site } from '../lib/types';
+
+interface Props {
+  site: Site;
+}
+
+const { site } = Astro.props;
+const kind = site.demo ? site.demo.kind : 'business';
+---
+
+<dialog class="note" id="demoNote" aria-labelledby="demoNoteTitle">
+  <div class="note__in">
+    <h2 id="demoNoteTitle">This is a demo site</h2>
+    <p>
+      Nothing was sent, because {site.name} is not a real {kind}. On a live site this message would go straight to the
+      business.
+    </p>
+    <p class="note__msg" data-demo-message></p>
+    <div class="note__actions">
+      <a class="btn btn--primary" href="/">See the {kit.name}</a>
+      <form method="dialog"><button class="btn btn--line">Close</button></form>
+    </div>
+  </div>
+</dialog>

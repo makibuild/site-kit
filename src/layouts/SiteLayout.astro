@@ -1,0 +1,129 @@
+---
+import Base from './Base.astro';
+import DemoDialog from '../components/DemoDialog.astro';
+import { kit } from '../lib/kit';
+import { preloadFonts } from '../lib/fonts';
+import { href } from '../lib/format';
+import { breadcrumbSchema, businessSchema } from '../lib/schema';
+import type { PageMeta, Site } from '../lib/types';
+
+interface Props {
+  site: Site;
+  page: PageMeta;
+  /** Path of the current page as written in site.nav, for example '/rooms'. */
+  current?: string;
+  /** The page opens with a full-width photo, so the header starts transparent. */
+  overHero?: boolean;
+}
+
+const { site, page, current = '/', overHero = false } = Astro.props;
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const onePage = site.nav.every((item) => item.path.startsWith('#'));
+const link = (path: string) => (path.startsWith('#') ? path : href(site, path));
+const currentItem = site.nav.find((item) => item.path === current);
+
+const schemas = [businessSchema(site, origin)];
+if (currentItem && current !== '/' && !onePage) schemas.push(breadcrumbSchema(site, currentItem, origin));
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  siteName={site.name}
+  themeColor={site.themeColor}
+  favicon={site.favicon}
+  shareImage={site.shareImage}
+  schemas={schemas}
+  fonts={preloadFonts[site.template]}
+>
+  <a class="skip" href="#main">Skip to content</a>
+
+  {
+    site.demo && (
+      <p class="concept">
+        {site.name} is a demo site from the <a href="/">{kit.name}</a>. It is not a real {site.demo.kind}, and the{' '}
+        {site.demo.examples} are examples.
+      </p>
+    )
+  }
+
+  <header class:list={['head', { 'head--hero': overHero }]} data-header>
+    <div class="wrap head__in">
+      <a
+        class="brand"
+        href={onePage ? '#top' : href(site)}
+        aria-label={onePage ? `${site.name}, back to top` : undefined}
+      >
+        <Fragment set:html={site.mark} />
+        <span>{site.name}</span>
+      </a>
+      <nav class="nav" aria-label={onePage ? 'Sections' : 'Main navigation'}>
+        {
+          site.nav.map((item) => (
+            <a href={link(item.path)} aria-current={!onePage && item.path === current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="foot__top">
+        <p class="foot__brand">{site.name}</p>
+        <div class="foot__cols">
+          {
+            !onePage && (
+              <div class="foot__links">
+                {site.nav.map((item) => (
+                  <a href={link(item.path)}>{item.label}</a>
+                ))}
+              </div>
+            )
+          }
+          {
+            site.footerLines.map((lines) => (
+              <p>
+                {lines.map((line, index) => (
+                  <Fragment>
+                    {index > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+      </div>
+      <div class="foot__base">
+        {
+          site.demo ? (
+            <Fragment>
+              <p>
+                This is a demo site made by <a href={kit.studioUrl}>{kit.studio}</a>. {site.name} is not a real{' '}
+                {site.demo.kind}.
+              </p>
+              <p>{site.demo.footerNote}</p>
+            </Fragment>
+          ) : (
+            <p>
+              © {new Date().getFullYear()} {site.name}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </footer>
+
+  {site.demo && <DemoDialog site={site} />}
+</Base>
+
+<script>
+  import '../scripts/header';
+</script>

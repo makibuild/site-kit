@@ -1,0 +1,104 @@
+---
+import Choices from './Choices.astro';
+import { defaultValues, fillMessage, telHref } from '../lib/format';
+import type { Builder, Site } from '../lib/types';
+
+interface Props {
+  site: Site;
+  builder: Builder;
+}
+
+const { site, builder } = Astro.props;
+const { phone, email, messenger } = site.contact;
+const message = fillMessage(builder.message, defaultValues(builder));
+---
+
+<form
+  class="builder"
+  novalidate
+  data-builder
+  data-message={builder.message}
+  data-success={builder.successText}
+  data-subject={site.lead.subject}
+  data-endpoint={site.lead.endpoint}
+  data-email={email}
+  data-messenger={messenger}
+  data-template={site.template}
+  data-demo={site.demo ? 'true' : undefined}
+>
+  <h3>{builder.heading}</h3>
+  <p class="builder__desc">{builder.intro}</p>
+
+  {
+    builder.fields.map((field) =>
+      field.type === 'select' ? (
+        <div class="field">
+          <label class="field__label" for={`lead-${field.name}`}>
+            {field.label}
+          </label>
+          <select class="select" id={`lead-${field.name}`} name={field.name}>
+            {field.options.map((option) => (
+              <option value={option.value} selected={option.selected}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <Choices name={field.name} label={field.label} columns={field.columns} options={field.options} />
+      ),
+    )
+  }
+
+  <div class="preview">
+    <p class="preview__text" data-preview aria-live="polite">{message}</p>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label class="field__label" for="lead-name">Your name</label>
+      <input class="input" id="lead-name" name="name" type="text" autocomplete="name" required />
+      <p class="field__error" id="lead-name-error" hidden>Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="lead-contact">Mobile number or email</label>
+      <input class="input" id="lead-contact" name="contact" type="text" autocomplete="tel" required />
+      <p class="field__error" id="lead-contact-error" hidden>
+        Please enter a mobile number or an email address so we can reply.
+      </p>
+    </div>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="builder__act">
+    <button class="btn btn--primary" type="submit" data-submit>{builder.submitLabel}</button>
+    {
+      messenger && (
+        <a
+          class="plain-btn"
+          href={`https://m.me/${messenger}?text=${encodeURIComponent(message)}`}
+          rel="noopener"
+          data-messenger-link
+        >
+          Send on Messenger instead
+        </a>
+      )
+    }
+    {
+      phone && (
+        <a class="plain-btn" href={telHref(phone)} data-demo-link>
+          Call {phone}
+        </a>
+      )
+    }
+  </div>
+
+  <p class="builder__status" data-status role="status"></p>
+</form>
+
+<script>
+  import '../scripts/lead';
+</script>

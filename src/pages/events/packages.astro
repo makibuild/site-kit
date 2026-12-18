@@ -1,0 +1,105 @@
+---
+import '../../styles/events.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Choices from '../../components/Choices.astro';
+import RatesTable from '../../components/RatesTable.astro';
+import { events as site } from '../../data/events';
+import { href, peso } from '../../lib/format';
+
+const { heading, intro, table, estimator } = site.packagesPage;
+const first = site.spaces[0];
+const firstBlock = estimator.blocks[0];
+const config = {
+  rates: Object.fromEntries(
+    site.spaces.map((space) => [
+      space.id,
+      { name: space.name, weekday: space.weekday, weekend: space.weekend, capacity: space.capacity },
+    ]),
+  ),
+  periods: { weekday: table.weekdayLabel, weekend: table.weekendLabel },
+  blocks: Object.fromEntries(estimator.blocks.map((block) => [block.id, { extra: block.extra, text: block.text }])),
+  suffix: estimator.suffix,
+};
+---
+
+<SiteLayout site={site} page={site.packagesPage.page} current="/packages">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section__head">
+      <h2>{table.heading}</h2>
+      <p>{table.intro}</p>
+    </div>
+    <RatesTable
+      firstColumn="Venue space"
+      weekdayLabel={table.weekdayLabel}
+      weekendLabel={table.weekendLabel}
+      rows={site.spaces}
+    />
+  </section>
+
+  <section class="stone-band">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{estimator.heading}</h2>
+        <p>{estimator.intro}</p>
+      </div>
+      <div class="est-grid" data-estimator={JSON.stringify(config)}>
+        <div class="est-controls">
+          <div class="field">
+            <label class="field__label" for="estSpace">Venue space</label>
+            <select class="select" id="estSpace">
+              {
+                site.spaces.map((space) => (
+                  <option value={space.id}>
+                    {space.name} ({space.optionNote})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+          <Choices
+            name="period"
+            label="Event day"
+            columns={2}
+            options={[
+              { label: table.weekdayLabel, value: 'weekday' },
+              { label: table.weekendLabel, value: 'weekend', selected: true },
+            ]}
+          />
+          <Choices
+            name="block"
+            label="Event duration"
+            columns={2}
+            options={estimator.blocks.map((block, index) => ({
+              label: block.label,
+              value: block.id,
+              selected: index === 0,
+            }))}
+          />
+        </div>
+        <div class="est-out" aria-live="polite">
+          <p class="est-out__label">Estimated venue hire</p>
+          <p class="est-out__total" data-estimate-total>{first && firstBlock && peso(first.weekend + firstBlock.extra)}</p>
+          <p class="est-out__desc" data-estimate-detail>
+            {
+              first &&
+                firstBlock &&
+                `${first.name} (${first.capacity}), ${table.weekendLabel}, ${firstBlock.text}. ${estimator.suffix}`
+            }
+          </p>
+          <a class="btn btn--champagne" href={href(site, '/inquire')}>{estimator.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../../scripts/estimator';
+</script>

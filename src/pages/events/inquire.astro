@@ -1,0 +1,48 @@
+---
+import '../../styles/events.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import MessageBuilder from '../../components/MessageBuilder.astro';
+import { events as site } from '../../data/events';
+
+const { heading, intro, infoHeading, hours, note, builder } = site.inquirePage;
+---
+
+<SiteLayout site={site} page={site.inquirePage.page} current="/inquire">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="inquire-grid">
+      <div class="inquire-info">
+        <h2>{infoHeading}</h2>
+        <address>
+          {
+            site.address.lines.map((line, index) => (
+              <Fragment>
+                {index > 0 && <br />}
+                {line}
+              </Fragment>
+            ))
+          }
+        </address>
+        <dl class="hours">
+          {
+            hours.map((row) => (
+              <Fragment>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </Fragment>
+            ))
+          }
+        </dl>
+        <p class="inquire-note">{note}</p>
+        <a class="textlink" href={site.mapsUrl} rel="noopener">Open in Google Maps</a>
+      </div>
+      <MessageBuilder site={site} builder={builder} />
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,70 @@
+---
+import '../../styles/inn.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import { inn as site } from '../../data/inn';
+import { href, peso } from '../../lib/format';
+
+const { hero, intro, rooms, cta } = site.home;
+---
+
+<SiteLayout site={site} page={site.home.page} current="/" overHero>
+  <section class="hero">
+    <Pic class="hero__bg" src={hero.image.src} alt={hero.image.alt} sizes="100vw" eager />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1>{hero.heading}</h1>
+        <p class="hero__lead">{hero.lead}</p>
+        <a class="btn btn--primary" href={href(site, '/contact')}>{hero.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap section intro__grid">
+      <div class="intro__copy">
+        <h2>{intro.heading}</h2>
+        {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="textlink" href={href(site, '/rates')}>{intro.link}</a>
+      </div>
+      <Pic class="intro__photo" src={intro.image.src} alt={intro.image.alt} />
+    </div>
+  </section>
+
+  <section class="stone-band">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{rooms.heading}</h2>
+        <p>{rooms.intro}</p>
+      </div>
+      <div class="room-preview">
+        {
+          site.rooms.map((room) => (
+            <article class="room-card">
+              <Pic src={room.image.src} alt={room.image.alt} sizes="(max-width: 960px) 100vw, 33vw" />
+              <div class="room-card__meta">
+                <h3>{room.name}</h3>
+                <span class="room-card__price">from {peso(room.weekday)}</span>
+              </div>
+              <p>{room.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="section__foot">
+        <a class="textlink" href={href(site, '/rooms')}>{rooms.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap section cta-band">
+      <div class="cta-band__copy">
+        <h2>{cta.heading}</h2>
+        <p>{cta.text}</p>
+      </div>
+      <a class="btn btn--light" href={href(site, '/contact')}>{cta.button}</a>
+    </div>
+  </section>
+</SiteLayout>

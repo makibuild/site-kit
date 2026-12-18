@@ -1,0 +1,21 @@
+---
+import '../../styles/events.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+import { events as site } from '../../data/events';
+
+const { heading, intro, items } = site.galleryPage;
+---
+
+<SiteLayout site={site} page={site.galleryPage.page} current="/gallery">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <Gallery items={items} viewerLabel={`${site.name} picture viewer`} />
+  </section>
+</SiteLayout>

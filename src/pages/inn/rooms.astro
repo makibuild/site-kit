@@ -1,0 +1,59 @@
+---
+import '../../styles/inn.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import Specs from '../../components/Specs.astro';
+import { inn as site } from '../../data/inn';
+import { href, peso } from '../../lib/format';
+
+const { heading, intro, cta, inclusions } = site.roomsPage;
+---
+
+<SiteLayout site={site} page={site.roomsPage.page} current="/rooms">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap room-rows">
+    {
+      site.rooms.map((room, index) => (
+        <article class:list={['room-row', { 'room-row--flip': index % 2 === 1 }]}>
+          <Pic class="room-row__media" src={room.image.src} alt={room.image.alt} eager={index === 0} />
+          <div class="room-row__body">
+            <h2>{room.name}</h2>
+            <p>{room.description}</p>
+            <Specs
+              items={[
+                ...room.specs,
+                { label: 'Weekday / Weekend', value: `${peso(room.weekday)} / ${peso(room.weekend)} per night` },
+              ]}
+            />
+            <a class="btn btn--primary" href={href(site, '/contact')}>{cta}</a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="dark-band">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{inclusions.heading}</h2>
+        <p>{inclusions.intro}</p>
+      </div>
+      <div class="inclusions">
+        {
+          inclusions.items.map((item) => (
+            <div class="inclusion">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

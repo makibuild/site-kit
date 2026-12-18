@@ -1,0 +1,103 @@
+---
+import '../../styles/inn.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Choices from '../../components/Choices.astro';
+import RatesTable from '../../components/RatesTable.astro';
+import { inn as site } from '../../data/inn';
+import { href, peso } from '../../lib/format';
+
+const { heading, intro, table, policies, estimator } = site.ratesPage;
+const first = site.rooms[0];
+const config = {
+  rates: Object.fromEntries(
+    site.rooms.map((room) => [room.id, { name: room.name, weekday: room.weekday, weekend: room.weekend }]),
+  ),
+  periods: { weekday: table.weekdayLabel, weekend: table.weekendLabel },
+  suffix: estimator.suffix,
+};
+---
+
+<SiteLayout site={site} page={site.ratesPage.page} current="/rates">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section__head">
+      <h2>{table.heading}</h2>
+      <p>{table.intro}</p>
+    </div>
+    <RatesTable
+      firstColumn="Room type"
+      weekdayLabel={table.weekdayLabel}
+      weekendLabel={table.weekendLabel}
+      rows={site.rooms}
+    />
+    <div class="policies">
+      {
+        policies.map((policy) => (
+          <div class="policy">
+            <h3>{policy.title}</h3>
+            <p>{policy.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="stone-band">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{estimator.heading}</h2>
+        <p>{estimator.intro}</p>
+      </div>
+      <div class="calc" data-estimator={JSON.stringify(config)}>
+        <div class="calc__controls">
+          <div class="field">
+            <label class="field__label" for="calcRoom">Room type</label>
+            <select class="select" id="calcRoom">
+              {site.rooms.map((room) => <option value={room.id}>{room.name}</option>)}
+            </select>
+          </div>
+          <Choices
+            name="nights"
+            label="Length of stay"
+            columns={estimator.nights.length}
+            options={estimator.nights.map((nights) => ({
+              label: nights === 1 ? '1 night' : `${nights} nights`,
+              value: String(nights),
+              selected: nights === estimator.defaultNights,
+            }))}
+          />
+          <Choices
+            name="period"
+            label="Rate period"
+            columns={2}
+            options={[
+              { label: table.weekdayLabel, value: 'weekday', selected: true },
+              { label: table.weekendLabel, value: 'weekend' },
+            ]}
+          />
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <p class="field__label">Estimated stay total</p>
+          <p class="calc__total" data-estimate-total>{first && peso(first.weekday * estimator.defaultNights)}</p>
+          <p class="calc__breakdown" data-estimate-detail>
+            {
+              first &&
+                `${first.name}, ${estimator.defaultNights} nights at ${peso(first.weekday)} (${table.weekdayLabel} rate). ${estimator.suffix}`
+            }
+          </p>
+          <a class="btn btn--primary" href={href(site, '/contact')}>{estimator.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../../scripts/estimator';
+</script>

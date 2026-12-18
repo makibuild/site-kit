@@ -1,0 +1,145 @@
+---
+import '../../styles/clinic.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import MessageBuilder from '../../components/MessageBuilder.astro';
+import Pic from '../../components/Pic.astro';
+import Specs from '../../components/Specs.astro';
+import Tabs from '../../components/Tabs.astro';
+import { clinic as site } from '../../data/clinic';
+
+const { hero, treatments, fees, studio, visit } = site;
+---
+
+<SiteLayout site={site} page={site.page} overHero>
+  <section class="hero">
+    <Pic class="hero__bg" src={hero.image.src} alt={hero.image.alt} sizes="100vw" eager />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1>{hero.heading}</h1>
+        <p class="hero__lead">{hero.lead}</p>
+        <a class="btn btn--primary" href="#book">{hero.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="explorer" id="treatments">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{treatments.heading}</h2>
+        <p>{treatments.intro}</p>
+      </div>
+      <Tabs label="Treatment focus" tabs={treatments.items.map((item) => ({ id: item.id, label: item.tab }))} />
+      <div class="explorer__stage">
+        {
+          treatments.items.map((item, index) => (
+            <article
+              class="treat"
+              id={`panel-${item.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${item.id}`}
+              hidden={index > 0}
+            >
+              {item.media.type === 'photo' ? (
+                <Pic class="treat__media" src={item.media.src} alt={item.media.alt} />
+              ) : (
+                <div class="treat__diagram" role="img" aria-label={item.media.alt} set:html={item.media.svg} />
+              )}
+              <div class="treat__body">
+                <h3>{item.heading}</h3>
+                <p>{item.text}</p>
+                <Specs items={item.specs} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fees" id="fees">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{fees.heading}</h2>
+        <p>{fees.intro}</p>
+      </div>
+      <div class="fees__grid">
+        {
+          fees.columns.map((column) => (
+            <ul class="fee-col">
+              {column.map((fee) => (
+                <li class="fee">
+                  <div>
+                    <h3>{fee.name}</h3>
+                    <p>{fee.detail}</p>
+                  </div>
+                  <p class="fee__price">{fee.price}</p>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+      <p class="fees__note">{fees.note}</p>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="wrap section studio__grid">
+      <div class="studio__copy">
+        <h2>{studio.heading}</h2>
+        <p class="studio__intro">{studio.intro}</p>
+        <ul class="clinicians">
+          {
+            studio.clinicians.map((clinician) => (
+              <li class="clinician">
+                <h3>{clinician.name}</h3>
+                <p>{clinician.role}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="studio__protocol">{studio.protocol}</p>
+      </div>
+      <Pic class="studio__photo" src={studio.image.src} alt={studio.image.alt} />
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap section book__grid">
+      <div class="visit-info">
+        <h2>{visit.heading}</h2>
+        <p class="visit-status" data-open-now={JSON.stringify(site.openingHours)} data-utc-offset={site.utcOffset}>
+          {visit.hoursLine}
+        </p>
+        <address>
+          {
+            site.address.lines.map((line, index) => (
+              <Fragment>
+                {index > 0 && <br />}
+                {line}
+              </Fragment>
+            ))
+          }
+        </address>
+        <dl class="hours">
+          {
+            visit.hours.map((row) => (
+              <Fragment>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </Fragment>
+            ))
+          }
+        </dl>
+        <p class="visit-note">{visit.note}</p>
+        <a class="textlink" href={site.mapsUrl} rel="noopener">Open in Google Maps</a>
+      </div>
+      <MessageBuilder site={site} builder={site.builder} />
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../../scripts/open-now';
+</script>

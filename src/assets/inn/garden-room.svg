@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#ECEFE9"/>
+  <rect x="64" y="64" width="1072" height="672" fill="#F9FAF8" stroke="#122936" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="130" y="128" width="248" height="544" fill="#DFEBE2" stroke="#122936" stroke-width="2.5"/>
+  <circle cx="212" cy="240" r="44" fill="#C4DBC9" stroke="#1C5F6E" stroke-width="1.8"/>
+  <circle cx="282" cy="340" r="34" fill="#C4DBC9" stroke="#1C5F6E" stroke-width="1.8"/>
+  <circle cx="220" cy="548" r="52" fill="#C4DBC9" stroke="#1C5F6E" stroke-width="1.8"/>
+  <rect x="378" y="128" width="440" height="544" fill="#FFFFFF" stroke="#122936" stroke-width="3"/>
+  <rect x="818" y="128" width="252" height="544" fill="#F4F6F2" stroke="#122936" stroke-width="3"/>
+  <line x1="378" y1="250" x2="378" y2="550" stroke="#1C5F6E" stroke-width="6"/>
+  <rect x="478" y="218" width="128" height="248" rx="6" fill="#ECEFE9" stroke="#122936" stroke-width="2.5"/>
+  <rect x="496" y="236" width="92" height="44" rx="5" fill="#FFFFFF" stroke="#122936" stroke-width="2"/>
+  <rect x="636" y="218" width="128" height="248" rx="6" fill="#ECEFE9" stroke="#122936" stroke-width="2.5"/>
+  <rect x="654" y="236" width="92" height="44" rx="5" fill="#FFFFFF" stroke="#122936" stroke-width="2"/>
+  <rect x="498" y="544" width="244" height="72" rx="4" fill="#F9FAF8" stroke="#122936" stroke-width="2"/>
+  <rect x="858" y="170" width="172" height="178" fill="#DCE9EB" stroke="#1C5F6E" stroke-width="2"/>
+  <circle cx="944" cy="259" r="10" fill="none" stroke="#1C5F6E" stroke-width="2"/>
+  <rect x="870" y="420" width="148" height="62" rx="4" fill="#FFFFFF" stroke="#122936" stroke-width="2"/>
+  <text x="254" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#1C5F6E">GARDEN PATIO</text>
+  <text x="618" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#122936">Garden Room · 30 m²</text>
+  <text x="621" y="514" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#4C606B">Two Single Beds</text>
+  <text x="944" y="626" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#4C606B">Ground Floor · Sleeps 2</text>
+</svg>
