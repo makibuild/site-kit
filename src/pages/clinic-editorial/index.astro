@@ -1,0 +1,74 @@
+---
+import '../../styles/clinic-editorial.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import { clinicEditorial as site } from '../../data/clinic-editorial';
+import { href } from '../../lib/format';
+
+const { hero, intro, disciplines, feesCallout } = site.home;
+---
+
+<SiteLayout site={site} page={site.home.page} current="/" overHero>
+  <section class="hero">
+    <Pic class="hero__bg" src={hero.image.src} alt={hero.image.alt} sizes="100vw" eager />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1>{hero.heading}</h1>
+        <p class="hero__lead">{hero.lead}</p>
+        <a class="btn btn--primary" href={`${href(site, '/fees')}#reserve`}>{hero.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap section split">
+      <div class="prose">
+        <h2>{intro.heading}</h2>
+        {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="textlink" href={href(site, '/practice')}>{intro.link}</a>
+      </div>
+      <figure class="figure">
+        <div class="figure__frame">
+          <Pic src={intro.image.src} alt={intro.image.alt} />
+        </div>
+        <figcaption>{intro.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stone">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{disciplines.heading}</h2>
+        <p>{disciplines.intro}</p>
+      </div>
+
+      <div class="index-list">
+        {
+          disciplines.items.map((item) => (
+            <a class="index-row" href={`${href(site, '/treatments')}#${item.id}`}>
+              <span class="index-row__title">{item.title}</span>
+              <span class="index-row__desc">{item.desc}</span>
+              <span class="index-row__meta">{item.meta}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section split split--media-left">
+    <figure class="figure figure--portrait">
+      <div class="figure__frame">
+        <Pic src={feesCallout.image.src} alt={feesCallout.image.alt} />
+      </div>
+      <figcaption>{feesCallout.caption}</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>{feesCallout.heading}</h2>
+      {feesCallout.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <a class="btn btn--line" href={href(site, '/fees')}>{feesCallout.cta}</a>
+    </div>
+  </section>
+</SiteLayout>

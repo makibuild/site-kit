@@ -1,0 +1,76 @@
+---
+import '../../styles/clinic-editorial.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import Specs from '../../components/Specs.astro';
+import { clinicEditorial as site } from '../../data/clinic-editorial';
+import { href } from '../../lib/format';
+
+const { heading, intro, filters, items, callout } = site.treatmentsPage;
+---
+
+<SiteLayout site={site} page={site.treatmentsPage.page} current="/treatments">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="page-head__in">
+        <h1>{heading}</h1>
+        <p>{intro}</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter clinical disciplines">
+        {
+          filters.map((filter, index) => (
+            <button
+              class:list={['filter-tab', { 'is-active': index === 0 }]}
+              type="button"
+              data-filter={filter.key}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap treatment-stack">
+      {
+        items.map((item) => (
+          <article class="treatment" id={item.id} data-category={item.category}>
+            {item.media.type === 'photo' ? (
+              <div class="treatment__media">
+                <Pic src={item.media.src} alt={item.media.alt} />
+              </div>
+            ) : (
+              <div class="treatment__diagram" role="img" aria-label={item.media.alt} set:html={item.media.svg} />
+            )}
+            <div class="treatment__body">
+              <h2>{item.heading}</h2>
+              <p>{item.text}</p>
+              <Specs items={item.specs} />
+              <a class="textlink" href={`${href(site, '/fees')}?service=${item.cta.serviceKey}#reserve`}>
+                {item.cta.label}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="stone">
+    <div class="wrap section section__head">
+      <div class="prose">
+        <h2>{callout.heading}</h2>
+        <p>{callout.text}</p>
+      </div>
+      <a class="btn btn--primary" href={`${href(site, '/fees')}#reserve`}>{callout.button}</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../../scripts/filter';
+</script>

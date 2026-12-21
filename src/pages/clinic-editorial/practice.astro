@@ -1,0 +1,78 @@
+---
+import '../../styles/clinic-editorial.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Pic from '../../components/Pic.astro';
+import Specs from '../../components/Specs.astro';
+import { clinicEditorial as site } from '../../data/clinic-editorial';
+import { href } from '../../lib/format';
+
+const { heading, intro, team, standards, callout } = site.practicePage;
+---
+
+<SiteLayout site={site} page={site.practicePage.page} current="/practice">
+  <section class="page-head">
+    <div class="wrap page-head__in">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap section">
+      <div class="section__head">
+        <h2>{team.heading}</h2>
+        <p>{team.intro}</p>
+      </div>
+
+      <ul class="clinician-list">
+        {
+          team.clinicians.map((clinician) => (
+            <li class="clinician">
+              <div class="clinician__head">
+                <h3 class="clinician__name">{clinician.name}</h3>
+                <p class="clinician__role">{clinician.role}</p>
+              </div>
+              <div class="clinician__body">
+                <p>{clinician.bio}</p>
+                <Specs items={clinician.specs} />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="stone">
+    <div class="wrap section split split--top split--media-left">
+      <figure class="figure figure--portrait">
+        <div class="figure__frame">
+          <Pic src={standards.image.src} alt={standards.image.alt} />
+        </div>
+        <figcaption>{standards.caption}</figcaption>
+      </figure>
+
+      <div>
+        <h2>{standards.heading}</h2>
+        <dl class="standards">
+          {
+            standards.items.map((item) => (
+              <div class="standard">
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section__head">
+    <div class="prose">
+      <h2>{callout.heading}</h2>
+      <p>{callout.text}</p>
+    </div>
+    <a class="btn btn--primary" href={href(site, '/fees')}>{callout.button}</a>
+  </section>
+</SiteLayout>

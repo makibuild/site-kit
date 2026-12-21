@@ -1,4 +1,4 @@
-import type { ClinicSite, EventsSite, InnSite, NavItem, Site, SiteCommon } from './types';
+import type { ClinicEditorialSite, ClinicSite, EventsSite, InnSite, NavItem, Site, SiteCommon } from './types';
 import { href } from './format';
 
 type Json = Record<string, unknown>;
@@ -45,6 +45,17 @@ function clinic(site: ClinicSite, origin: URL): Json {
   };
 }
 
+function clinicEditorial(site: ClinicEditorialSite, origin: URL): Json {
+  return {
+    ...business(site, origin),
+    employee: site.practicePage.team.clinicians.map((person) => ({
+      '@type': 'Person',
+      name: person.name,
+      jobTitle: person.role,
+    })),
+  };
+}
+
 function inn(site: InnSite, origin: URL): Json {
   return {
     ...business(site, origin),
@@ -68,6 +79,7 @@ function events(site: EventsSite, origin: URL): Json {
 
 export function businessSchema(site: Site, origin: URL): Json {
   if (site.template === 'clinic') return clinic(site, origin);
+  if (site.template === 'clinic-editorial') return clinicEditorial(site, origin);
   if (site.template === 'inn') return inn(site, origin);
   return events(site, origin);
 }

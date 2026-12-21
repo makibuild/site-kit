@@ -58,29 +58,45 @@ const { hero, treatments, fees, studio, visit } = site;
   </section>
 
   <section class="fees" id="fees">
-    <div class="wrap section">
-      <div class="section__head">
-        <h2>{fees.heading}</h2>
-        <p>{fees.intro}</p>
+    <div class="wrap section fees__layout">
+      <div class="fees__aside">
+        <div class="fees__head">
+          <h2>{fees.heading}</h2>
+          <p class="fees__intro">{fees.intro}</p>
+        </div>
+
+        <dl class="fees__terms">
+          {
+            fees.terms.map((term) => (
+              <div class="fees__term">
+                <dt>{term.label}</dt>
+                <dd>{term.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
-      <div class="fees__grid">
+
+      <div class="fees__ledger">
         {
-          fees.columns.map((column) => (
-            <ul class="fee-col">
-              {column.map((fee) => (
-                <li class="fee">
-                  <div>
-                    <h3>{fee.name}</h3>
-                    <p>{fee.detail}</p>
-                  </div>
-                  <p class="fee__price">{fee.price}</p>
-                </li>
-              ))}
-            </ul>
+          fees.groups.map((group) => (
+            <div class="fee-group">
+              <h3 class="fee-group__title">{group.title}</h3>
+              <ul class="fee-list">
+                {group.items.map((fee) => (
+                  <li class="fee">
+                    <h4 class="fee__name">{fee.name}</h4>
+                    <p class="fee__price">
+                      {fee.from && <span class="fee__from">from</span>} {fee.price}
+                    </p>
+                    <p class="fee__desc">{fee.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
       </div>
-      <p class="fees__note">{fees.note}</p>
     </div>
   </section>
 

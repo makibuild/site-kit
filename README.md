@@ -1,28 +1,29 @@
 # makibuild site kit
 
-Three websites for small businesses, built with Astro and TypeScript. Each one reads its words, prices and photos from a single typed file, so a new business is a new data file and the templates stay untouched.
+Four websites for small businesses, built with Astro and TypeScript. Each one reads its words, prices and photos from a single typed file, so a new business is a new data file and the templates stay untouched.
 
 **Live demo: [kit.makibuild.com](https://kit.makibuild.com)**
 
-Made by [makibuild](https://makibuild.com), a web studio in the Philippines. The three businesses in the demos are made up.
+Made by [makibuild](https://makibuild.com), a web studio in the Philippines. The four businesses in the demos are made up.
 
 ## The templates
 
 | Template | Demo business | Pages | What it shows |
 | --- | --- | --- | --- |
-| `clinic` | Clarity Dental Studio | One page | Treatments in tabs, a fee list, clinicians, a line that says whether the clinic is open right now, and a booking request |
+| `clinic` | Clarity Dental Studio | One page | Treatments in tabs, a grouped editorial fee ledger, clinicians, a line that says whether the clinic is open right now, and a booking request |
+| `clinic-editorial` | Linden Dental | Home, Treatments, Practice, Fees & Visit | Filterable clinical disciplines, specialist profiles and sterilisation standards, a published fee ledger, first-visit steps, and cross-page booking pre-selection |
 | `inn` | Casa Amihan | Home, Rooms, Gallery, Rates, Contact | Room rates, a stay estimator, a gallery with a full-screen viewer, and a map guests can drag |
 | `events` | Silang Pavilion | Home, Spaces, Packages, Gallery, Inquire | Spaces with capacities and floor plans, a venue hire estimator, and an inquiry builder |
 
 ## What is inside
 
-- **Typed content.** `src/data/clinic.ts`, `inn.ts` and `events.ts` each describe one business. The shapes live in `src/lib/types.ts`. A missing or misspelled field fails `npm run check`.
+- **Typed content.** `src/data/clinic.ts`, `clinic-editorial.ts`, `inn.ts` and `events.ts` each describe one business. The shapes live in `src/lib/types.ts`. A missing or misspelled field fails `npm run check`.
 - **Search basics.** Every page has a title, description, canonical link and share image. There is a sitemap, a `robots.txt`, and schema.org JSON-LD: `Dentist`, `LodgingBusiness` or `EventVenue` on every page, plus `BreadcrumbList` on inner pages.
 - **Lead form.** Visitors pick options and the message writes itself. After a name and a mobile number or email, it posts JSON to the endpoint you set. With no endpoint it opens the visitor's email app with the message filled in. A Messenger link and a phone link sit beside it.
 - **Analytics, off until you turn it on.** Set one environment variable for Plausible or Google Analytics 4. Without it, no tracking script is loaded. A sent lead is recorded as a `Lead` event in Plausible and `generate_lead` in Google Analytics.
 - **Images and fonts.** Photos are resized and served as WebP at several widths. Fonts are self-hosted and preloaded.
 - **Little JavaScript.** Each page ships only the script it uses: tabs, estimator, lightbox, map or lead form. There is no framework runtime.
-- **Lighthouse CI.** GitHub Actions type-checks, builds and runs Lighthouse on all 12 pages for every push and pull request.
+- **Lighthouse CI.** GitHub Actions type-checks, builds and runs Lighthouse on all 16 pages for every push and pull request.
 
 ## Lighthouse scores
 
@@ -32,6 +33,10 @@ Measured with Lighthouse 13.9 against the live demo at kit.makibuild.com on 18 D
 | --- | --- | --- | --- | --- |
 | `/` | 100 | 100 | 100 | 100 |
 | `/clinic/` | 100 | 100 | 100 | 100 |
+| `/clinic-editorial/` | 100 | 100 | 100 | 100 |
+| `/clinic-editorial/treatments/` | 100 | 100 | 100 | 100 |
+| `/clinic-editorial/practice/` | 100 | 100 | 100 | 100 |
+| `/clinic-editorial/fees/` | 100 | 100 | 100 | 100 |
 | `/inn/` | 100 | 100 | 100 | 100 |
 | `/inn/rooms/` | 100 | 100 | 100 | 100 |
 | `/inn/gallery/` | 100 | 100 | 100 | 100 |
@@ -108,7 +113,7 @@ src/
   components/   MessageBuilder, Gallery, RatesTable, Tabs, Choices, Specs, Pic
   scripts/      Small browser scripts, one per behaviour
   styles/       One stylesheet per template, plus the shared form styles
-  pages/        Routes: the start page and the three demo sites
+  pages/        Routes: the start page and the four demo sites
   assets/       Photos and drawings, processed at build time
 public/         Favicons and share images
 ```
