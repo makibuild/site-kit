@@ -71,7 +71,7 @@ export interface Demo {
 }
 
 export interface SiteCommon {
-  template: 'clinic' | 'inn' | 'events';
+  template: 'clinic' | 'clinic-editorial' | 'inn' | 'events';
   /** URL folder the site is served from. Use '' when the site lives at the domain root. */
   basePath: string;
   name: string;
@@ -121,6 +121,18 @@ export type TreatmentMedia =
   | { type: 'photo'; src: ImageMetadata; alt: string }
   | { type: 'diagram'; svg: string; alt: string };
 
+export interface FeeItem {
+  name: string;
+  detail: string;
+  price: string;
+  from?: boolean;
+}
+
+export interface FeeGroup {
+  title: string;
+  items: FeeItem[];
+}
+
 export interface ClinicSite extends SiteCommon {
   template: 'clinic';
   page: PageMeta;
@@ -133,8 +145,8 @@ export interface ClinicSite extends SiteCommon {
   fees: {
     heading: string;
     intro: string;
-    columns: { name: string; detail: string; price: string }[][];
-    note: string;
+    terms: Spec[];
+    groups: FeeGroup[];
   };
   studio: {
     heading: string;
@@ -150,6 +162,59 @@ export interface ClinicSite extends SiteCommon {
     note: string;
   };
   builder: Builder;
+}
+
+export interface ClinicEditorialSite extends SiteCommon {
+  template: 'clinic-editorial';
+  home: {
+    page: PageMeta;
+    hero: { heading: string; lead: string; cta: string; image: Picture };
+    intro: { heading: string; paragraphs: string[]; link: string; image: Picture; caption: string };
+    disciplines: {
+      heading: string;
+      intro: string;
+      items: { id: string; title: string; desc: string; meta: string }[];
+    };
+    feesCallout: { heading: string; paragraphs: string[]; cta: string; image: Picture; caption: string };
+  };
+  treatmentsPage: {
+    page: PageMeta;
+    heading: string;
+    intro: string;
+    filters: { key: string; label: string }[];
+    items: {
+      id: string;
+      category: string;
+      heading: string;
+      text: string;
+      media: TreatmentMedia;
+      specs: Spec[];
+      cta: { label: string; serviceKey: string };
+    }[];
+    callout: { heading: string; text: string; button: string };
+  };
+  practicePage: {
+    page: PageMeta;
+    heading: string;
+    intro: string;
+    team: {
+      heading: string;
+      intro: string;
+      clinicians: { name: string; role: string; bio: string; specs: Spec[] }[];
+    };
+    standards: { heading: string; image: Picture; caption: string; items: TextBlock[] };
+    callout: { heading: string; text: string; button: string };
+  };
+  feesPage: {
+    page: PageMeta;
+    heading: string;
+    intro: string;
+    guide: { heading: string; intro: string; terms: Spec[]; groups: FeeGroup[] };
+    firstVisit: { heading: string; intro: string; steps: { label: string; title: string; text: string }[] };
+    visit: { heading: string; hoursLine: string; hours: Spec[]; note: string };
+    serviceMap: Record<string, string>;
+    builder: Builder;
+  };
 }
 
 export interface Room {
@@ -268,4 +333,4 @@ export interface EventsSite extends SiteCommon {
   };
 }
 
-export type Site = ClinicSite | InnSite | EventsSite;
+export type Site = ClinicSite | ClinicEditorialSite | InnSite | EventsSite;

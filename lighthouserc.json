@@ -6,6 +6,10 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/clinic/index.html",
+        "http://localhost/clinic-editorial/index.html",
+        "http://localhost/clinic-editorial/treatments/index.html",
+        "http://localhost/clinic-editorial/practice/index.html",
+        "http://localhost/clinic-editorial/fees/index.html",
         "http://localhost/inn/index.html",
         "http://localhost/inn/rooms/index.html",
         "http://localhost/inn/gallery/index.html",

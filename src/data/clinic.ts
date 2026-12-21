@@ -128,53 +128,69 @@ export const clinic: ClinicSite = {
     heading: 'Transparent clinic fees',
     intro:
       'All figures are starting fees in Philippine pesos. Your clinician provides a written quote before any procedure begins.',
-    columns: [
-      [
-        {
-          name: 'Comprehensive exam and 3D scan',
-          detail: 'Optical arch scan, gum charting and written treatment roadmap.',
-          price: '₱1,500',
-        },
-        {
-          name: 'Guided biofilm hygiene',
-          detail: 'Warm-water airflow cleaning, ultrasonic scaling and polish.',
-          price: '₱2,400',
-        },
-        {
-          name: 'Composite restorations',
-          detail: 'Layered shade-matched resin fillings, quoted per surface.',
-          price: 'from ₱1,800',
-        },
-        {
-          name: 'In-studio whitening',
-          detail: 'Sensitivity-buffered brightening completed in a single 60-minute session.',
-          price: '₱14,000',
-        },
-      ],
-      [
-        {
-          name: 'Clear aligner assessment',
-          detail: 'Digital scan and orthodontic suitability review.',
-          price: '₱1,000',
-        },
-        {
-          name: 'Clear aligners, full arch',
-          detail: 'Custom sequential trays, monitoring visits and final retainers.',
-          price: 'from ₱110,000',
-        },
-        {
-          name: 'Porcelain veneers',
-          detail: 'Custom-milled ceramic veneers crafted with a partner lab.',
-          price: 'from ₱18,000',
-        },
-        {
-          name: 'Custom night guard',
-          detail: '3D-printed protective splint for teeth grinding and jaw tension.',
-          price: '₱6,500',
-        },
-      ],
+    terms: [
+      { label: 'Payment methods', value: 'Cards, bank transfer, GCash and Maya.' },
+      {
+        label: 'Instalment plans',
+        value: 'Zero-interest credit card instalments on orthodontic and restorative plans.',
+      },
+      { label: 'HMO coverage', value: 'Share your HMO details before booking so we can confirm coverage.' },
     ],
-    note: 'We accept cards, bank transfer, GCash, Maya and zero-interest credit card instalments on orthodontic and restorative plans. Share your HMO details before booking so we can confirm coverage.',
+    groups: [
+      {
+        title: 'Diagnostics and preventive care',
+        items: [
+          {
+            name: 'Comprehensive exam and 3D scan',
+            detail: 'Optical arch scan, gum charting and written treatment roadmap.',
+            price: '₱1,500',
+          },
+          {
+            name: 'Guided biofilm hygiene',
+            detail: 'Warm-water airflow cleaning, ultrasonic scaling and polish.',
+            price: '₱2,400',
+          },
+          {
+            name: 'Composite restorations',
+            detail: 'Layered shade-matched resin fillings, quoted per surface.',
+            price: '₱1,800',
+            from: true,
+          },
+          {
+            name: 'Custom night guard',
+            detail: '3D-printed protective splint for teeth grinding and jaw tension.',
+            price: '₱6,500',
+          },
+        ],
+      },
+      {
+        title: 'Orthodontics and aesthetic care',
+        items: [
+          {
+            name: 'Clear aligner assessment',
+            detail: 'Digital scan and orthodontic suitability review.',
+            price: '₱1,000',
+          },
+          {
+            name: 'Clear aligners, full arch',
+            detail: 'Custom sequential trays, monitoring visits and final retainers.',
+            price: '₱110,000',
+            from: true,
+          },
+          {
+            name: 'Porcelain veneers',
+            detail: 'Custom-milled ceramic veneers crafted with a partner lab.',
+            price: '₱18,000',
+            from: true,
+          },
+          {
+            name: 'In-studio whitening',
+            detail: 'Sensitivity-buffered brightening in a single 60-minute session.',
+            price: '₱14,000',
+          },
+        ],
+      },
+    ],
   },
   studio: {
     heading: 'Two clinicians, quiet private suites',
